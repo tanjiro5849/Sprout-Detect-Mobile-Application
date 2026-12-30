@@ -12,7 +12,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         primaryColor: const Color(0xFF155D43),
         scaffoldBackgroundColor: Colors.white,
-        fontFamily: 'Arial',
+        fontFamily: 'Inter',
       ),
       home: const SplashScreen(),
     );
