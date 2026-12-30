@@ -1,109 +1,251 @@
+
 import 'package:flutter/material.dart';
 import 'signup_screen.dart';
 import 'dashboard.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   final String role;
 
-  LoginScreen({super.key, required this.role});
+  const LoginScreen({super.key, required this.role});
 
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
+
+  bool rememberMe = true;
+  bool obscurePassword = true;
+
+  final Color green = const Color(0xFF205D46);
+  final Color darkGreen = const Color(0xFF153D2E);
+  final Color background = const Color(0xFFFAFAF6);
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
+
+  InputDecoration inputDecoration(String hint, IconData icon) {
+    return InputDecoration(
+      hintText: hint,
+      hintStyle: const TextStyle(color: Colors.grey),
+      prefixIcon: Icon(icon, color: green),
+      filled: true,
+      fillColor: Colors.white,
+      contentPadding: const EdgeInsets.symmetric(
+        vertical: 18,
+        horizontal: 16,
+      ),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: const BorderSide(color: Color(0xFFE5E8E2)),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: const BorderSide(color: Color(0xFFE5E8E2)),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide(color: green, width: 1.5),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: background,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(22),
+          padding: const EdgeInsets.symmetric(horizontal: 28),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
-              Image.asset(
-                'assets/images/sprout_logo.png',
-                width: 110,
-                height: 75,
-              ),
-
               const SizedBox(height: 20),
 
-              TextButton(
+              // Back Button
+              IconButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text('← Choose role'),
+                icon: Icon(Icons.arrow_back_ios_new, color: darkGreen),
               ),
 
               const SizedBox(height: 20),
 
+              // Logo
+              Center(
+                child: Image.asset(
+                  'assets/images/sprout_logo.png',
+                  height: 85,
+                ),
+              ),
+
+              const SizedBox(height: 20),
+
+              // Heading
+              Center(
+                child: Text(
+                  'Welcome Back',
+                  style: TextStyle(
+                    fontSize: 30,
+                    fontWeight: FontWeight.bold,
+                    color: darkGreen,
+                    letterSpacing: -0.5,
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 8),
+
+              Center(
+                child: Text(
+                  'Sign in to continue your journey with Sprout.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: Colors.grey.shade600,
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 25),
+
+              // Role Badge
+              Center(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: green.withOpacity(0.08),
+                    borderRadius: BorderRadius.circular(30),
+                    border: Border.all(
+                      color: green.withOpacity(0.2),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.person_outline, color: green, size: 18),
+                      const SizedBox(width: 8),
+                      Text(
+                        widget.role,
+                        style: TextStyle(
+                          color: green,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 30),
+
+              // Email
               const Text(
-                'Your next chapter\nstarts here.',
+                'Email Address',
                 style: TextStyle(
-                  fontSize: 27,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF155D43),
+                  fontWeight: FontWeight.w600,
+                  fontSize: 14,
+                ),
+              ),
+
+              const SizedBox(height: 10),
+
+              TextField(
+                controller: emailController,
+                keyboardType: TextInputType.emailAddress,
+                decoration: inputDecoration(
+                  'Enter your email',
+                  Icons.mail_outline,
+                ),
+              ),
+
+              const SizedBox(height: 22),
+
+              // Password
+              const Text(
+                'Password',
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 14,
+                ),
+              ),
+
+              const SizedBox(height: 10),
+
+              TextField(
+                controller: passwordController,
+                obscureText: obscurePassword,
+                decoration: inputDecoration(
+                  'Enter your password',
+                  Icons.lock_outline,
+                ).copyWith(
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      obscurePassword
+                          ? Icons.visibility_off_outlined
+                          : Icons.visibility_outlined,
+                      color: Colors.grey,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        obscurePassword = !obscurePassword;
+                      });
+                    },
+                  ),
                 ),
               ),
 
               const SizedBox(height: 12),
 
-              const Text('Welcome back. Log in to find flexible work.'),
-
-              const SizedBox(height: 25),
-
-              const Text('Email address'),
-
-              const SizedBox(height: 8),
-
-              TextField(
-                controller: emailController,
-                decoration: InputDecoration(
-                  hintText: 'Enter your email',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 18),
-
-              const Text('Password'),
-
-              const SizedBox(height: 8),
-
-              TextField(
-                controller: passwordController,
-                obscureText: true,
-                decoration: InputDecoration(
-                  hintText: 'Enter your password',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 15),
-
+              // Remember Me
               Row(
                 children: [
-                  const Text('✓ Remember me'),
+                  Checkbox(
+                    value: rememberMe,
+                    activeColor: green,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    onChanged: (value) {
+                      setState(() {
+                        rememberMe = value!;
+                      });
+                    },
+                  ),
+                  const Text(
+                    'Remember me',
+                    style: TextStyle(fontSize: 13),
+                  ),
                   const Spacer(),
                   TextButton(
                     onPressed: () {},
-                    child: const Text('Forgot password?'),
+                    child: Text(
+                      'Forgot Password?',
+                      style: TextStyle(
+                        color: green,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 13,
+                      ),
+                    ),
                   ),
                 ],
               ),
 
-              const SizedBox(height: 10),
+              const SizedBox(height: 22),
 
+              // Login Button
               SizedBox(
                 width: double.infinity,
-                height: 50,
+                height: 55,
                 child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF155D43),
-                    foregroundColor: Colors.white,
-                  ),
                   onPressed: () {
                     Navigator.pushReplacement(
                       context,
@@ -112,45 +254,58 @@ class LoginScreen extends StatelessWidget {
                       ),
                     );
                   },
-                  child: Text(
-                    role == 'Employer'
-                        ? 'Log in to hire staff →'
-                        : 'Log in to find work →',
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: green,
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
                   ),
-                ),
-              ),
-
-              const SizedBox(height: 12),
-
-              SizedBox(
-                width: double.infinity,
-                height: 48,
-                child: OutlinedButton(
-                  onPressed: () {},
-                  child: const Text('Continue with Google'),
-                ),
-              ),
-
-              const SizedBox(height: 15),
-
-              Center(
-                child: TextButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => SignupScreen(role: role),
-                      ),
-                    );
-                  },
-                  child: Text(
-                    'New to Sprout? Create $role account',
-                    style: const TextStyle(
-                      color: Color(0xFF155D43),
+                  child: const Text(
+                    'Sign In',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),
               ),
+
+              const SizedBox(height: 25),
+
+              // Signup
+              Center(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      "Don't have an account? ",
+                      style: TextStyle(color: Colors.grey.shade600),
+                    ),
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                SignupScreen(role: widget.role),
+                          ),
+                        );
+                      },
+                      child: Text(
+                        'Sign Up',
+                        style: TextStyle(
+                          color: green,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 30),
             ],
           ),
         ),
